@@ -1,0 +1,32 @@
+# Fly.io configuration for MCP AI Builder Server
+app = "mcp-ai-builder"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  NODE_ENV = "production"
+  WORKSPACE_ROOT = "/workspace"
+
+# Mount persistent volume for workspace
+[mounts]
+  source = "workspace_data"
+  destination = "/workspace"
+
+# No HTTP service - this is a stdio-based MCP server
+# Communication happens via stdin/stdout, not HTTP
+# You'll connect to it via `flyctl ssh console` or MCP client
+
+[vm]
+  memory = '2gb'
+  cpu_kind = 'shared'
+  cpus = 2
+
+# For connecting via SSH to interact with the MCP server
+[[services]]
+  internal_port = 22
+  protocol = "tcp"
+  
+  [[services.ports]]
+    port = 22
